@@ -1,0 +1,58 @@
+name: Terraform CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        # TODO : checkout repository
+        # ...
+
+      - name: Setup Terraform
+        # TODO : installer Terraform 1.17.1
+        # ...
+
+      - name: Terraform fmt
+        # TODO
+        # ...
+
+      - name: Terraform init without backend
+        # TODO
+        # ...
+
+      - name: Terraform validate
+        # TODO
+        # ...
+
+      - name: Terraform test
+        # TODO
+        # ...
+
+  plan:
+    if: github.event_name == 'pull_request'
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      # TODO : checkout + setup Terraform
+      # TODO : configurer les credentials AWS
+      # TODO : init avec le backend distant
+      # TODO : terraform plan -var-file=dev.tfvars
+      - run: echo "TODO"
+
+  apply:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: quality
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      # TODO : checkout + setup Terraform
+      # TODO : configurer les credentials AWS
+      # TODO : init avec le backend distant
+      # TODO : terraform apply
+      - run: echo "TODO"

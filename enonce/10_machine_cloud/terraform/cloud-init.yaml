@@ -1,0 +1,14 @@
+#cloud-config
+package_update: true
+packages:
+  - python3
+
+write_files:
+  - path: /etc/mooc-bootstrap.txt
+    permissions: '0644'
+    content: |
+      Machine initialisee par cloud-init.
+      La configuration applicative sera realisee ensuite par Ansible.
+
+runcmd:
+  - [ sh, -c, 'echo cloud-init-ready > /tmp/cloud-init-ready' ]
