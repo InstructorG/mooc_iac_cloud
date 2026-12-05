@@ -1,0 +1,20 @@
+.DS_Store
+.idea
+
+# Terraform working directories and state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfstate.lock.info
+
+# Terraform plans, variable values and local overrides
+*.tfplan
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfbackend
+crash.log
+crash.*.log

@@ -4,7 +4,7 @@
 
 Dans cette démo, nous allons construire une petite infrastructure AWS **uniquement depuis la console**.
 
-L'objectif n'est pas d'apprendre toute la console AWS. Nous voulons surtout observer ce qui se passe lorsque plusieurs ressources doivent être créées, reliées et configurées manuellement.
+L’objectif n’est pas de couvrir l’ensemble des services AWS, mais de mettre en évidence les difficultés qui apparaissent lorsque plusieurs ressources doivent être créées, configurées et interconnectées manuellement.
 
 À la fin de la démo, nous nous poserons quatre questions :
 
@@ -50,8 +50,6 @@ plantes.csv
   - un rôle ou une policy IAM.
 - Une région AWS commune pour les ressources de la démo.
 
-> **Important :** n'utilisez pas de compte root pour réaliser la démo.
-
 ---
 
 # 1. Créer le bucket S3
@@ -96,15 +94,9 @@ Le fichier utilisé dans la démo contient par exemple :
 
 ```csv
 nom,categorie
-............................................................
-............................................................
-............................................................
-```
-
-Noter le nom exact du fichier :
-
-```text
-CSV_KEY = ..................................................
+Monstera,interieur
+Lavande,exterieur
+Basilic,aromatique
 ```
 
 ---
@@ -119,7 +111,7 @@ Depuis la console AWS :
 4. Nommer la fonction :
 
 ```text
-............................................................
+iac-mooc-read-plants
 ```
 
 5. Choisir un runtime Python disponible dans l'environnement.
@@ -139,6 +131,8 @@ La fonction doit :
 
 Compléter le code :
 
+Code :
+
 ```python
 import os
 import boto3
@@ -146,19 +140,19 @@ import boto3
 s3 = boto3.client("s3")
 
 def lambda_handler(event, context):
-    bucket = ............................................................
-    key = ...............................................................
+    bucket = os.environ["BUCKET_NAME"]
+    key = os.environ["CSV_KEY"]
 
     obj = s3.get_object(
-        Bucket=..........................................................,
-        Key=.............................................................
+        Bucket=bucket,
+        Key=key
     )
 
     csv_text = obj["Body"].read().decode("utf-8")
 
     return {
         "statusCode": 200,
-        "body": .........................................................
+        "body": csv_text
     }
 ```
 
@@ -172,7 +166,7 @@ Dans la configuration de la Lambda, ajouter :
 
 ```text
 BUCKET_NAME = ...........................................................
-CSV_KEY     = ...........................................................
+CSV_KEY     = plantes.csv
 ```
 
 Ces valeurs relient maintenant la fonction à notre bucket S3.
@@ -181,8 +175,8 @@ Ces valeurs relient maintenant la fonction à notre bucket S3.
 
 Le nom du bucket existe désormais à plusieurs endroits :
 
-- dans S3 ;
-- dans la configuration de Lambda ;
+- dans S3
+- dans la configuration de Lambda
 - bientôt dans une policy IAM.
 
 **Question : que se passe-t-il si le bucket change de nom ?**
@@ -206,7 +200,7 @@ Lancer la Lambda.
 Résultat attendu à ce stade :
 
 ```text
-............................................................
+AccessDenied / AccessDeniedException lors de l'appel S3 GetObject.
 ```
 
 ### Pourquoi ?
@@ -234,9 +228,9 @@ Compléter la policy :
     {
       "Effect": "Allow",
       "Action": [
-        "............................................................"
+        "s3:GetObject"
       ],
-      "Resource": "arn:aws:s3:::......................................../*"
+      "Resource": "arn:aws:s3:::iac-mooc-manual-demo-*/*"
     }
   ]
 }
@@ -257,7 +251,10 @@ Relancer le même événement :
 Cette fois, la fonction doit retourner :
 
 ```text
-............................................................
+nom,categorie
+Monstera,interieur
+Lavande,exterieur
+Basilic,aromatique
 ```
 
 Nous avons maintenant une infrastructure fonctionnelle.
@@ -288,8 +285,6 @@ Notre infrastructure fonctionne. Avant de passer à la suite, prenons un instant
 
 > Si nous voulons supprimer complètement cet environnement, comment être certains de retrouver toutes les ressources créées et de ne rien oublier ?
 
-Ces questions vont nous servir de transition vers l'Infrastructure as Code.
-
 ---
 
 # 10. Conclusion
@@ -314,14 +309,14 @@ Le problème n'est donc pas de savoir **créer une ressource**.
 
 Le problème apparaît lorsqu'il faut :
 
-- reproduire l'environnement ;
-- faire évoluer l'infrastructure ;
-- travailler à plusieurs ;
-- contrôler les changements ;
-- revenir en arrière ;
+- reproduire l'environnement 
+- faire évoluer l'infrastructure 
+- travailler à plusieurs 
+- contrôler les changements 
+- revenir en arrière 
 - supprimer proprement les ressources.
 
-Dans le chapitre suivant, nous allons déplacer progressivement ces décisions **du clic vers le code**.
+Dans le reste de la formation, nous allons déplacer progressivement ces décisions **du clic vers le code**.
 
 ---
 
@@ -330,9 +325,9 @@ Dans le chapitre suivant, nous allons déplacer progressivement ces décisions *
 À la fin de la démonstration, supprimer les ressources créées manuellement.
 
 ```text
-1. .....................................................................
-2. .....................................................................
-3. .....................................................................
+1. Supprimer le fichier plantes.csv puis le bucket S3.
+2. Supprimer la fonction Lambda.
+3. Supprimer le rôle/policy IAM créés spécifiquement pour la démo si nécessaire.
 ```
 
 > Vérifier qu'aucune ressource de la démo n'est encore facturée.

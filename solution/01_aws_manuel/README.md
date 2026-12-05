@@ -4,7 +4,7 @@
 
 Dans cette démo, nous allons construire une petite infrastructure AWS **uniquement depuis la console**.
 
-L'objectif n'est pas d'apprendre toute la console AWS. Nous voulons surtout observer ce qui se passe lorsque plusieurs ressources doivent être créées, reliées et configurées manuellement.
+L’objectif n’est pas de couvrir l’ensemble des services AWS, mais de mettre en évidence les difficultés qui apparaissent lorsque plusieurs ressources doivent être créées, configurées et interconnectées manuellement.
 
 À la fin de la démo, nous nous poserons quatre questions :
 
