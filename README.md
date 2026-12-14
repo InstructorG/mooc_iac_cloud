@@ -1,6 +1,6 @@
 # Démos du MOOC — Infrastructure as Code et automatisation cloud
 
-Ce dépôt regroupe les dix démonstrations pratiques du MOOC. Elles permettent de passer progressivement du déploiement manuel de ressources AWS à une chaîne complète de provisionnement et de configuration automatisés.
+Ce dépôt regroupe neuf démonstrations pratiques et une démonstration bonus du MOOC. Elles permettent de passer progressivement du déploiement manuel de ressources AWS à une chaîne complète de provisionnement et de configuration automatisés.
 
 ## Progression
 
@@ -30,21 +30,21 @@ Paramétrer une configuration commune avec des variables et des fichiers `.tfvar
 
 Encapsuler des ressources dans un module réutilisable avec des inputs et des outputs.
 
-### [Démo 7 — Configurer un backend distant et protéger le tfstate](./enonce/07_backend_distant/)
-
-Migrer le state vers S3 et mettre en place le versioning, le chiffrement et le verrouillage.
-
-### [Démo 8 — Détecter une erreur de configuration et un drift avant la production](./enonce/08_tests_et_drift/)
+### [Démo 7 — Détecter une erreur de configuration et un drift avant la production](./enonce/07_tests_et_drift/)
 
 Vérifier les propriétés attendues avec des tests mockés et détecter une modification manuelle sur AWS.
 
-### [Démo 9 — Automatiser Terraform avec une pipeline GitHub Actions](./enonce/09_github_actions/)
+### [Démo 8 — Automatiser Terraform avec une pipeline GitHub Actions](./enonce/08_github_actions/)
 
 Automatiser les contrôles, la planification et le déploiement avec une pipeline CI/CD.
 
-### [Démo 10 — Déployer puis configurer automatiquement une machine cloud](./enonce/10_machine_cloud/)
+### [Démo 9 — Déployer puis configurer automatiquement une machine cloud](./enonce/09_machine_cloud/)
 
 Provisionner une VM avec Terraform, l’initialiser avec cloud-init et configurer Nginx avec Ansible.
+
+### [Démo bonus — Configurer un backend distant et protéger le tfstate](./enonce/bonus_backend_distant/)
+
+Migrer le state vers S3 et mettre en place le versioning, le chiffrement et le verrouillage.
 
 ## Organisation des supports
 
