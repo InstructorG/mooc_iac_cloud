@@ -1,4 +1,4 @@
-# Démo 7 — Configurer un backend distant et protéger le tfstate
+# Démo bonus — Configurer un backend distant et protéger le tfstate
 
 ## Objectif de la démo
 

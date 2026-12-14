@@ -1,4 +1,4 @@
-# Démo 8 — Détecter une erreur de configuration et un drift avant la production
+# Démo 7 — Détecter une erreur de configuration et un drift avant la production
 
 ## Objectif de la démo
 

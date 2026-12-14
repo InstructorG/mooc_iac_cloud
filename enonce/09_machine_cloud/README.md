@@ -1,4 +1,4 @@
-# Démo 10 — Déployer puis configurer automatiquement une machine cloud
+# Démo 09 — Déployer puis configurer automatiquement une machine cloud
 
 ## Objectif de la démo
 

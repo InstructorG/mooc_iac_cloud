@@ -1,4 +1,4 @@
-# Démo 9 — Automatiser Terraform avec une pipeline GitHub Actions
+# Démo 8 — Automatiser Terraform avec une pipeline GitHub Actions
 
 ## Objectif de la démo
 
