@@ -18,3 +18,4 @@ override.tf.json
 *.tfbackend
 crash.log
 crash.*.log
+.kilo/*
